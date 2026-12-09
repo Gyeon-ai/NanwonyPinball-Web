@@ -15,11 +15,12 @@
   },
   "scripts": {
     "lint": "biome check --fix src/",
-    "personacons:encrypt": "node scripts/encrypt-personacons.mjs",
-    "personacons:decrypt": "node scripts/decrypt-personacons.mjs",
+    "images:encrypt": "node scripts/encrypt-images.mjs",
+    "images:decrypt": "node scripts/decrypt-images.mjs",
     "dev": "parcel index.html --port 1235",
-    "build": "node scripts/decrypt-personacons.mjs && node scripts/clean-dist.js && parcel build index.html --public-url ./ --no-cache && node scripts/copy-legal.mjs",
-    "preview": "parcel serve dist/index.html --port 4173"
+    "build": "node scripts/site-build.mjs",
+    "preview": "parcel serve dist/index.html --port 4173",
+    "check:common": "node scripts/check-common.mjs"
   },
   "dependencies": {
     "box2d-wasm": "^7.0.0"
