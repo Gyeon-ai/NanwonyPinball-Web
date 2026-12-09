@@ -1,5 +1,5 @@
 import { NAME_FONT_FAMILY, NUMBER_FONT_FAMILY, nameColor, DOT } from './data/constants';
-import { currentWinnerMark, drawWinnerMark } from './winnerMark';
+import { drawWinnerMark } from './winnerMark';
 import type { Marble } from './marble';
 import type { RenderParameters } from './rouletteRenderer';
 import type { Rect } from './types/rect.type';
@@ -106,7 +106,7 @@ export class RankRenderer implements UIObject {
           ctx.fillText(text, startX, rankTop + y);
           const markSize = 12;
           const markX = startX - ctx.measureText(text).width - 3 - markSize / 2;
-          drawWinnerMark(ctx, currentWinnerMark(), markX, rankTop + y + this.fontHeight / 2 - 1, markSize);
+          drawWinnerMark(ctx, markX, rankTop + y + this.fontHeight / 2 - 1, markSize);
         } else {
           const text = `\u2714 ${visibleRankName(marble.name)} #${rank + 1}`;
           ctx.fillText(text, startX, rankTop + y);

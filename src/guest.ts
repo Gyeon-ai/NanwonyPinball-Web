@@ -3,7 +3,6 @@
 //   색 값은 docs/DESIGN.md "난워니 핀볼"과 시안 난워니핀볼-디자인의 THEMES를 따른다.
 // 값은 이 화면을 꾸미는 데만 쓰고 어디에도 보내지 않는다.
 import { DOT, Themes } from './data/constants';
-import { drawWinnerMark, WINNER_MARKS } from './winnerMark';
 import { PERSONACON_URLS } from './nanwonyBall';
 
 type Palette = {
@@ -289,7 +288,6 @@ function applyBrandBall() {
 
 export function setupGuest() {
   syncMinimapScale();
-  (globalThis as any).__winnerMark = { draw: drawWinnerMark, list: WINNER_MARKS }; // 시제품 확인용
   window.addEventListener('resize', syncMinimapScale);
   const params = new URLSearchParams(window.location.search);
   state.neon = params.get('neon') ?? DEFAULT_NEON;
